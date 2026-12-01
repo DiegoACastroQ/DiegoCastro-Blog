@@ -2,10 +2,21 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script>
+      if (localStorage.getItem("nightMode") === "true") {
+        document.documentElement.classList.add("nightMode-preload");
+        document.documentElement.dataset.themeInit = "true";
+      }
+      const preloadedLang = localStorage.getItem("siteLang");
+      const initialLang = preloadedLang === "es" ? "es" : "en";
+      document.documentElement.lang = initialLang;
+      document.documentElement.classList.add(`lang-${initialLang}-preload`);
+    </script>
     <link rel="stylesheet" href="./style.css"> 
+    <link rel="shortcut icon" href="#Logo" type="image/svg+xml">
     <script src="./script.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Dev.Blog(DiegoCastro)</title>
 </head>
 <body>
    <!-- Header -->
@@ -20,16 +31,16 @@
             <h1 id="mainTitle">Dev.Blog <strong id="mainAuthor"> /(Diego Castro)</strong></h1>
          </div>
          <div id="mainHeaderLinks">
-            <a href="#">Home</a>
-            <a href="#">About</a>
-            <a href="#">Projects</a>
-            <a href="#">Learning</a>
-            <a href="#">Contact</a>
+            <a href="#"><span data-lang="en">Home</span><span data-lang="es">Inicio</span></a>
+            <a href="./Subpages/About.html"><span data-lang="en">About</span><span data-lang="es">Sobre mi</span></a>
+            <a href="./Subpages/Projects.html"><span data-lang="en">Projects</span><span data-lang="es">Proyectos</span></a>
+            <a href="./Subpages/Learning.html"><span data-lang="en">Learning</span><span data-lang="es">Aprendizaje</span></a>
+            <a href="mailto:diegoacastro.dev@gmail.com">Contact<span data-lang="es">o</span></a>
          </div>
      </div>
       <div id="mainHeaderButtonsContainer">
          <div id="mainHeaderButtons">
-            <button id="languaje">En/Es</button>
+            <button id="langToggle">En/Es</button>
             <button id="update">
                <svg class="icon" >
                   <use  id="mode-icon"href="#day"viewBox="0 0 20 20"></use>
@@ -42,15 +53,90 @@
    <!-- hero -->
    <div id="mainHero">
       <div id="mainHeroContent">
-         <h1>Dev.Blog</h1>
+         <h1>
+         <span data-lang="en">Discovery, and things im learning</span>
+         <span data-lang="es">Descubrimientos, y Aprendizaje</span>
+         </h1>
            <div class="learning">
-            <div class="card Images"></div>
-            <div class="card Images"></div>
-            <div class="card Images"></div>
-            <div class="card"></div>
-            <div class="card"></div>
-            <div class="card"></div>
+            <div class="card Images"><img src="./Images/CodeImg.png" alt=""></div>
+            <div class="card Images">
+            <svg viewBox="0 0 363.01868 404.85959">
+              <use href="#Logo"></use>
+            </svg>
+            </div>
+            <div class="card Images">
+              <svg viewBox="0 0 600 264" class="sixRectsSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six rectangles grid">
+    <!-- Fila 1 -->
+    <g class="rectCell">
+      <rect x="12" y="12" width="180" height="112" rx="8" class="rectItem" />
+      
+      <svg x="78" y="38" width="48" height="60" viewBox="0 0 363.01868 404.85959" class="rectLogo">
+        
+      </svg>
+    </g>
 
+    <g class="rectCell">
+      <rect x="210" y="12" width="180" height="112" rx="8" class="rectItem" />
+    </g>
+
+    <g class="rectCell">
+      <rect x="408" y="12" width="180" height="112" rx="8" class="rectItem" />
+    </g>
+
+    <!-- Fila 2 -->
+    <g class="rectCell">
+      <rect x="12" y="140" width="180" height="112" rx="8" class="rectItem" />
+    </g>
+
+    <g class="rectCell">
+      <rect x="210" y="140" width="180" height="112" rx="8" class="rectItem" />
+    </g>
+
+    <g class="rectCell">
+      <rect x="408" y="140" width="180" height="112" rx="8" class="rectItem" />
+    </g>
+  </svg>
+            </div>
+            <div class="card">
+             <div class="cardName">
+             <h2>
+              <span data-lang="en">Under The Hood</span>
+              <span data-lang="es">Bajo el capó</span>
+             </h2>
+             </div>
+             <div class="cardContent">
+               <p>
+                <span data-lang="en">Exploring how languages, layouts, and logic actually work from scratch.</span>
+                <span data-lang="es">Desarmando conceptos, estructuras y fundamentos para entender cómo se construye todo.</span></p>
+             </div>
+         </div>
+            <div class="card">
+              <h2>
+                <span data-lang="en">Scalable Vectors</span>
+                <span data-lang="es">Vectores Escalables</span></p>
+              </h2>
+              <div class="cardContent">
+                <span data-lang="en">Exploring mathematical shapes, clean paths, and crisp graphics at any resolution.</span>
+                <span data-lang="es">Explorando formas matemáticas, trazos limpios y gráficos nítidos a cualquier resolución.</span></p>
+              </div>
+            </div>
+            <div class="card">
+              <h2>
+                <span data-lang="en">Layout & Grids</span>
+                <span data-lang="es">Estructura y Grid</span></p>
+              </h2>
+              <div class="cardContent">
+                <span data-lang="en">Structuring clean, flexible page architectures using tracks, gaps, and grid areas.</span>
+                <span data-lang="es">Estructurando arquitecturas de página limpias y flexibles con filas, columnas y espaciados.</span></p>
+              </div>
+            </div>
+
+         </div>
+         <div class="moreDivider">
+          <a href="./Subpages/Learning.html" class="moreDividerLink">
+          <span data-lang="en">More</span>
+          <span data-lang="es">Ver Mas</span>
+        </a>
          </div>
       </div>
      
@@ -60,7 +146,10 @@
    <!-- State -->
  <div id="mainContent">
          <div id="workingOn">
-            <h1 id="wrkOnTxt">Currently Working On</h1>
+            <h2 id="wrkOnTxt" class="textTitle">
+              <span data-lang="en">Working on</span>
+              <span data-lang="es">Trabajando en</span>
+            </h2>
            <div id="stateGrid">
            <div class="card contentFirst"></div>
            <div class="card"></div>
@@ -76,13 +165,74 @@
 
 
    <!-- Proyects -->
+<div id="projectsMainContainer">
+  <h2 class="textTitle">
+    <span data-lang="en">Full Projects</span>
+         <span data-lang="es">Proyectos Completos</span>
+  </h2>
+  <div id="projectsContainer">
+    <div class="card">
+      <div class="projectImage">
+      <img src="./Images/WhatsApp Image 2026-11-26 at 8.50.39 PM.jpeg" alt="placeHolder">
+      </div>
+      <div class="projectContent">
+      <p>
+        <span data-lang="en">Testing text</span>
+         <span data-lang="es">Texto de prueba</span>
+      </p>
+      </div>
+    </div>
+    <div class="card"></div>
+    <div class="card"></div>
+    <div class="card"></div>
+    <div class="card"></div>
+    <div class="card"></div>
+  </div>
+ 
+</div>
 
 
-
-
-
+<div class="moreDivider">
+  <a href="./Subpages/Projects.html" class="moreDividerLink">
+        <span data-lang="en">More Projects</span>
+        <span data-lang="es">Ver Mas</span>
+  </a>
+</div>
    <!-- footer -->
+  <footer id="mainFooter">
+  <div id="footerContent">
+    <div id="footerBrand">
+      <div class="footerLogoWrapper">
+        <svg class="footerLogo" viewBox="0 0 363.01868 404.85959">
+          <use href="#Logo"></use>
+        </svg>
+        <span class="footerTitle">Dev.Blog <strong>/(Diego Castro)</strong></span>
+      </div>
+      <p class="footerTagline">Documenting code, projects, and continuous learning.</p>
+    </div>
 
+    <div id="footerNavGroup">
+      <div class="footerColumn">
+        <h3>Navigation</h3>
+        <a href="#mainHeader">Home</a>
+        <a href="./Subpages/About.html">About</a>
+        <a href="#projectsMainContainer">Projects</a>
+        <a href="#mainHeader">Learning</a>
+      </div>
+
+      <div class="footerColumn">
+        <h3>Connect</h3>
+        <a href="https://github.com/DiegoACastroQ" target="_blank" rel="noopener">GitHub</a>
+         <a href="mailto:diegoacastro.dev@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="footerBottom">
+    <p>&copy; 2026 Diego Castro. All rights reserved.</p>
+    <a href="#mainHeader" id="backToTop">Back to top &uarr;</a>
+  </div>
+</footer>
 
 
 
@@ -128,6 +278,7 @@
             c -31.32619,-10.31458 -48.53225,-22.44814 -53.43746,-37.6836 -7.11962,-22.11334 -6.52839,-40.59907 1.92697,-60.24938 4.47744,-10.40562 4.48143,-10.38901 -3.16366,-13.19758 -5.67998,-2.08664 -10.13729,-5.28158 -19.35822,-13.87572 -33.19161,-30.9354 -13.96656,-90.93295 29.1377,-90.93295 10.19878,0 10.67293,-1.02133 3.14467,-6.77357 -7.84229,-5.99218 -11.30822,-7.41405 -19.86914,-8.15118 -9.26744,-0.79796 -10.76873,-1.7017 -4.41313,-2.65663 14.46334,-2.17311 29.41003,4.12153 36.92142,15.54905 4.14302,6.30303 7.48354,8.88377 19.11085,14.76424 4.95,2.50344 12.05153,6.52421 15.78118,8.93504 8.48823,5.48677 7.87653,5.53274 19.50237,-1.46571 5.34405,-3.21697 12.63799,-7.38752 16.20877,-9.26789 4.16267,-2.19205 10.33429,-7.08531 17.19919,-13.63662 14.41238,-13.75401 19.48991,-16.13567 31.62437,-14.83367 7.85681,0.84303 6.94049,2.16333 -1.86555,2.68804 -7.64245,0.45537 -15.96461,4.08965 -21.63525,9.44809 -4.77376,4.51095 -3.89095,5.1151 8.18492,5.60128 27.00274,1.08715 41.0091,18.30234 40.98828,50.37861 -0.0182,28.0287 -7.25808,40.1937 -31.17785,52.38732 -10.72411,5.46684 -10.6079,5.15247 -5.77718,15.62814 11.7455,25.47078 9.3898,56.54235 -5.40756,71.3253 -11.53372,11.52249 -51.13019,31.62416 -59.88765,30.40276 -0.40592,-0.0566 -6.58804,-2.02913 -13.73804,-4.38337 
             z m 29.32682,-10.43216 c 50.70909,-17.02828 64.94549,-61.58859 31.66055,-99.09834 -7.40192,-8.34143 -7.92118,-9.72184 -3.23737,-8.60624 31.96383,7.61321 62.37963,-37.55915 45.91199,-68.18671 -13.11706,-24.39593 -32.73456,-26.69145 -68.5469,-8.02095 -24.02952,12.52762 -18.29825,12.48186 -41.58928,0.33207 -34.13773,-17.80799 -46.55466,-17.86763 -62.95439,-0.30235 -25.23741,27.03105 -3.15814,77.60267 33.57846,76.91003 l 8.19485,-0.15451 -5.34889,6.64132 c -35.34269,43.88242 -16.72569,88.79715 43.00416,103.75028 3.53875,0.88592 10.43665,-0.27924 19.32682,-3.2646 z m -24.13654,-21.94429 c -7.97619,-2.83863 -6.23148,-3.69372 8.15294,-3.9958 14.70478,-0.30881 16.67959,0.72031 7.58736,3.95395 -6.18225,2.19872 -9.65382,2.20795 -15.7403,0.0419 z m -16.69028,-16.9608 c -7.37701,-0.84381 -16.62679,-3.46432 -20.72769,-5.87226 -4.57735,-2.68769 -5.83526,-5.15005 -2.02231,-3.95867 27.07883,8.46095 62.08912,6.84114 85.40283,-3.95129 8.05537,-3.72901 9.52261,-5.57918 6.80791,-8.58469 -2.8647,-3.17158 -0.83578,-3.48679 3.09718,-0.48117 4.16548,3.18331 7.9907,8.85128 6.34679,9.40427 -0.59384,0.19976 -1.58034,-0.13839 -2.19221,-0.75145 -1.82863,-1.83216 -4.1712,-1.28973 -8.73488,2.02258 -14.87626,10.79715 -40.26185,15.34292 -67.97762,12.17268 z m 17.93767,-40.95005 c -3.14412,-4.30483 -7.08856,-6.42176 -11.96554,-6.42176 -5.24272,0 -5.97213,-0.79821 -5.97213,-6.53538 0,-4.50543 1.6006,-5.23301 4.83126,-2.19612 1.4678,1.37977 4.11907,2.81478 5.8917,3.18891 4.96147,1.04717 10.40243,8.67244 9.06235,12.70048 -0.27239,0.81873 -0.89245,0.57168 -1.84764,-0.73613 z m 12.45191,0.16382 c -1.43203,-3.73904 3.19913,-10.18291 10.01691,-13.93768 7.82513,-4.30955 9.34745,-4.49933 10.15733,-1.26625 1.45533,5.8097 -0.25132,7.99455 -4.78678,6.12802 -1.25818,-0.51779 -3.30568,0.80353 -7.59041,4.89837 -6.3033,6.02396 -6.95595,6.37364 -7.79705,4.17754 z m -22.1533,-48.11631 c -3.16256,-6.52209 -4.62237,-6.93906 -12.27425,-3.50592 -5.18659,2.32705 -7.90465,2.90484 -13.77105,2.92736 -7.98436,0.0306 -9.00693,-1.39719 -1.59971,-2.23371 13.03955,-1.47259 13.34575,-8.06348 0.40873,-8.7977 -13.22487,-0.75056 -17.1535,-3.18903 -21.33724,-13.24382 -1.75743,-4.22361 -4.63389,-5.75474 -10.8112,-5.75474 -5.25904,0 -4.68007,-1.70091 1.69845,-4.98976 9.704,-5.00351 23.31771,-3.83058 37.56321,3.23637 12.06512,5.9853 21.50779,7.74394 24.65399,4.59165 3.6342,-3.64122 2.51905,6.62708 -1.25862,11.58944 -2.44686,3.21419 -2.47752,3.44342 -1.0158,7.59438 3.10069,8.8053 1.25506,15.82829 -2.25651,8.58645 z m 30.76372,-1.01646 c 0,-2.46053 0.70116,-6.54292 1.55815,-9.07199 1.55449,-4.58752 1.55094,-4.60922 -1.51742,-9.25055 -4.08578,-6.18033 -3.71424,-6.67012 5.53806,-7.30064 7.13858,-0.48647 9.05742,-1.11386 19.42121,-6.35 l 11.5,-5.8102 10.55348,0.4052 c 14.39909,0.55285 28.42224,7.78611 15.09495,7.78611 -7.30835,0 -9.72519,1.2594 -11.9188,6.21084 -4.07938,9.20798 -9.87019,12.40022 -23.72963,13.0812 -9.00392,0.44241 -2.68695,8.76212 6.65287,8.76212 1.501,0 3.03616,0.4978 3.41147,1.10623 1.58543,2.57025 -16.67489,0.60176 -22.4038,-2.41516 -6.30539,-3.3205 -9.05495,-2.39769 -11.28753,3.78834 -1.73588,4.80977 -2.87301,4.43712 -2.87301,-0.9415 z m -46.72009,-74.64478 c -4.71441,-2.01633 -3.98124,-9.26356 0.99777,-9.86267 3.91445,-0.47102 4.63484,-2.08593 5.26072,-11.79306 0.74254,-11.5166 2.10414,-16.76828 5.07172,-19.56156 2.81524,-2.6499 2.99782,-4.1566 0.7314,-6.03576 -3.20059,-2.65371 -5.2965,-9.11018 -5.32514,-16.40411 -0.0391,-9.95688 -1.4339,-14.35168 -4.81124,-15.15936 -8.61324,-2.05984 -6.48059,-11.3954 2.60156,-11.38815 11.52426,0.009 15.63405,6.08801 17.12121,25.32409 0.77416,10.01354 0.77416,10.01354 4.92312,13.46656 5.58318,4.64667 5.58031,7.67588 -0.0124,13.11471 -4.16139,4.04687 -4.16139,4.04687 -4.96346,15.16754 -1.41177,19.57427 -9.5446,28.28576 -21.59523,23.13177 z m 53.72009,-0.79271 c -5.61003,-3.01919 -7.98188,-8.96034 -8.70832,-21.81312 -0.60951,-10.78399 -0.60951,-10.78399 -4.9506,-15.68128 -5.42607,-6.12129 -5.44647,-8.12349 -0.13284,-13.0385 4.20825,-3.89254 4.20825,-3.89254 4.82648,-15.23034 0.75998,-13.9372 2.49859,-18.07771 8.98511,-21.39812 9.02902,-4.62189 16.62171,-2.47888 15.79182,4.4572 -0.31122,2.60107 -0.98368,3.18118 -5.94856,5.13152 -2.53782,0.99693 -2.66437,1.42452 -3.36758,11.37879 -0.78651,11.13338 -2.62199,17.31854 -5.61577,18.92386 -2.59747,1.39282 -2.35058,4.15271 0.62178,6.95049 3.22294,3.03365 4.3481,7.24833 5.14925,19.28825 0.69366,10.42469 1.1735,11.40353 5.84923,11.93211 3.47326,0.39264 4.67418,4.86367 2.21192,8.23504 -2.04671,2.80242 -10.21846,3.28238 -14.71192,0.8641 z m -142.38749,75.47 c 1.10699,-2.89035 -4.91949,-19.07641 -7.22547,-19.40634 -3.31441,-0.4742 -8.38704,4.39384 -8.38704,8.04877 0,6.4577 13.67818,16.40811 15.61251,11.35757 z m 253.54941,-2.38195 c 4.82928,-4.51342 5.81051,-10.37307 2.37412,-14.17758 -3.25618,-3.605 -5.69081,-2.27312 -8.16886,4.4688 -4.74435,12.90776 -2.19619,17.17706 5.79474,9.70878 z"
          id="mainColor"
+         />
      </symbol>
  
 </svg>
