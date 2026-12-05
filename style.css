@@ -106,6 +106,8 @@ body{
   --bg-color-dark:color-mix(in srgb,var(--bg-color),black 15%);
     background-color: var(--bg-color);
     color: var(--text-color);
+    width: 100%;
+    box-sizing: border-box;
 }
 @media (prefers-reduced-motion: no-preference) {
     body,
@@ -304,7 +306,7 @@ body.nightMode #mainHero::before{
 }
 .card{
     border-radius: 2%;
-    
+    overflow: hidden;
     word-wrap: pretty;
     padding: 5%;
     color: var(--text-color);
@@ -387,6 +389,32 @@ html.nightMode-preload {
 body.nightMode .rectItem,
 html.nightMode-preload .rectItem {
   stroke: color-mix(in srgb, var(--bg-color-dark), #ffffff 12%);
+}
+.cardContent{
+    display:none;
+}
+.cardName{
+        
+        font-size: clamp(0.855rem, 2vw, 1.25rem);
+        font-weight: 600;
+    }
+.small{
+    font-size: clamp(0.995rem, 2vw, 1.25rem);
+    font-weight: 600;
+}   
+@media (min-width: 768px) {
+    .cardName{
+        font-size: 1rem;
+        font-weight: 600;
+    }
+    body.lang-es .cardName{
+        font-size: 1rem;
+        font-weight: 600;
+    } 
+    .cardContent{
+        overflow: hidden;
+        display:block;
+    }
 }
 /* State */
 #mainContent,#projectsMainContainer{
