@@ -290,11 +290,11 @@ body.nightMode #mainHero::before{
 }
 .learning, #stateGrid, #projectsContainer{
     width: min(100%, 48rem);
-    height:  auto;
+    height:  clamp(200px,30vw,350px);
     margin-inline: auto;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
     gap: clamp(0.75rem, 2vw, 1.25rem);
 }
 
@@ -330,7 +330,7 @@ body.nightMode .card.Images{
 .learning .card{
     min-width: 0;
     width: 100%;
-    height: 100%;
+    height: min(96%,25vh);
 }
 .card.Images > svg {
   width: 100%;
