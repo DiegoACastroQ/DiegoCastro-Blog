@@ -13,7 +13,7 @@
       document.documentElement.classList.add(`lang-${initialLang}-preload`);
     </script>
     <link rel="stylesheet" href="./style.css"> 
-    <link rel="shortcut icon" href="#Logo" type="image/svg+xml">
+    <link rel="shortcut icon" href="./Images/LogoMin.svg" type="image/svg+xml">
     <script src="./script.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dev.Blog(DiegoCastro)</title>
@@ -35,7 +35,10 @@
             <a href="./Subpages/About.html"><span data-lang="en">About</span><span data-lang="es">Sobre mi</span></a>
             <a href="./Subpages/Projects.html"><span data-lang="en">Projects</span><span data-lang="es">Proyectos</span></a>
             <a href="./Subpages/Learning.html"><span data-lang="en">Learning</span><span data-lang="es">Aprendizaje</span></a>
-            <a href="mailto:diegoacastro.dev@gmail.com">Contact<span data-lang="es">o</span></a>
+            <a href="mailto:diegoacastro.dev@gmail.com"
+              onclick="window.open(this.href, 'contactWindow', 'width=500,height=600'); return false;">
+              Contact<span data-lang="es">o</span>
+            </a>
          </div>
      </div>
       <div id="mainHeaderButtonsContainer">
@@ -58,7 +61,7 @@
          <span data-lang="es">Descubrimientos y Aprendizaje</span>
          </h1>
            <div class="learning">
-            <div class="card Images"><img src="./Images/CodeImg.png" alt=""></div>
+            <div class="card Images"><img src="./Images/learningImages/CodeImg.png" alt=""></div>
             <div class="card Images">
             <svg viewBox="0 0 363.01868 404.85959">
               <use href="#Logo"></use>
@@ -242,13 +245,21 @@
   <div id="projectsContainer">
     <div class="card">
       <div class="projectImage">
-      <img src="./Images/WhatsApp Image 2026-11-26 at 8.50.39 PM.jpeg" alt="placeHolder">
+      <img src="./Images/ProjectsImages/CalculatorImg.png" alt="placeHolder">
       </div>
       <div class="projectContent">
-      <p>
-        <span data-lang="en">Testing text</span>
-         <span data-lang="es">Texto de prueba</span>
-      </p>
+        <h3>
+          <span data-lang="en">Interactive Calculator</span>
+          <span data-lang="es">Calculadora Interactiva</span>
+        </h3>
+        <p>
+          <span data-lang="en">Interactive calculator driven by a configuration object (buttonConfig) to dynamically generate buttons, manage operation and decimal state, and showcase a refined layout</span>
+           <span data-lang="es">Calculadora interactiva centrada en un objeto de configuración (buttonConfig) para generar botones dinámicamente, controlar el estado de operaciones y decimales, y presentar un layout renovado.</span>
+        </p>
+        <div class="projectLink">
+          <span data-lang="en">You can See it <a href="https://diegoacastroq.github.io/Odin-Calculator/" target="_blank" rel="noopener noreferrer">Here</a></span>
+          <span data-lang="es">Puedes Verlo <a href="https://diegoacastroq.github.io/Odin-Calculator/" target="_blank" rel="noopener noreferrer">Aquí</a></span>
+        </div>
       </div>
     </div>
     <div class="card"></div>

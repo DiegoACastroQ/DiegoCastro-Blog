@@ -404,6 +404,10 @@ html.nightMode-preload .rectItem {
 .textTitle{
     font-size: clamp(1.5em,2em,2.2em);
 }
+/* About */
+#aboutHero{
+    padding: 4vh min(4%,12vh);
+}
 /* Projects */
 #projectsContainer{
 height: auto;
@@ -449,6 +453,51 @@ body.nightMode .moreDivider::after {
 }
 
 .moreDividerLink:hover {
+    color: var(--logo-Color);
+    text-decoration: underline;
+}
+.projectLink {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+}
+
+/* Las dos barras laterales igual que en .moreDivider */
+.projectLink::before,
+.projectLink::after {
+    content: "";
+    flex: 1;
+    height: 2px; /* o 3px si quieres el grosor exacto de .moreDivider */
+    background-color: var(--bg-color-dark);
+}
+
+body.nightMode .projectLink::before,
+body.nightMode .projectLink::after,
+html.nightMode-preload .projectLink::before,
+html.nightMode-preload .projectLink::after {
+    background-color: color-mix(in srgb, var(--bg-color-dark), #ffffff 10%);
+}
+
+/* El texto y el enlace al centro */
+.projectLink span {
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+    color: var(--text-color);
+    white-space: nowrap;
+}
+
+.projectLink a {
+    text-decoration: none;
+    color: var(--logo-Color);
+    font-weight: 700;
+    padding: 0.15rem 0.25rem;
+    transition: color 0.2s ease;
+}
+
+.projectLink a:hover {
     color: var(--logo-Color);
     text-decoration: underline;
 }
