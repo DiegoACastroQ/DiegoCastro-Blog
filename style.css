@@ -290,11 +290,11 @@ body.nightMode #mainHero::before{
 }
 .learning, #stateGrid, #projectsContainer{
     width: min(100%, 48rem);
-    height:  clamp(200px,30vw,350px);
+    height:  auto;
     margin-inline: auto;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
     gap: clamp(0.75rem, 2vw, 1.25rem);
 }
 
@@ -304,7 +304,7 @@ body.nightMode #mainHero::before{
 }
 .card{
     border-radius: 2%;
-    overflow: hidden;
+    
     word-wrap: pretty;
     padding: 5%;
     color: var(--text-color);
@@ -330,7 +330,7 @@ body.nightMode .card.Images{
 .learning .card{
     min-width: 0;
     width: 100%;
-    height: min(96%,25vh);
+    height: 100%;
 }
 .card.Images > svg {
   width: 100%;
