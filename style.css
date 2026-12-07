@@ -412,6 +412,7 @@ html.nightMode-preload .rectItem {
         font-weight: 600;
     } 
     .cardContent{
+        
         overflow: hidden;
         display:block;
     }
