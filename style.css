@@ -91,6 +91,7 @@ html[data-theme-init="true"] * {
     transition: none !important;
 }
 :root{
+    font-family: 'SevenGrid Boxes';
     --bg-color: #ffffff;
     --text-color: #222222;
     --logo-Color:#b61818;
@@ -264,7 +265,7 @@ body.nightMode #mainHero .moreDivider::after {
 body.nightMode #mainHero .card{
     color: var(--text-color);
     background-color: color-mix(in srgb,var(--bg-color), #ffffff 5%);
-   border: 0;
+    outline: 0;
 }
 #mainHero::before{
     content: "";
@@ -310,23 +311,23 @@ body.nightMode #mainHero::before{
     word-wrap: pretty;
     padding: 5%;
     color: var(--text-color);
-    box-shadow: 2px 2px 2px #000000 ;
-    border: var(--bg-color-dark),solid, 3px;
+    outline: var(--bg-color-dark) solid 3px;
     background-color: color-mix(in srgb,var(--bg-color), #000000 5%);
 
 }
 .card.Images{
-    border: 0;
+    border:0;
+    outline: 0;
     padding: 0%;
 }
 
 body.nightMode .card{
     color: var(--text-color);
     background-color: color-mix(in srgb,var(--bg-color), #ffffff 5%);
-   border: color-mix(in srgb, var(--bg-color-dark), #ffffff 6%),solid, 3px;
+   outline: color-mix(in srgb, var(--bg-color-dark), #ffffff 6%) solid 3px;
 }
 body.nightMode .card.Images{
-    border: 0;
+    outline: 0;
     padding: 0%;
 }
 .learning .card{
@@ -339,16 +340,13 @@ body.nightMode .card.Images{
   height: 100%;
 }
 :root {
-  /* Colores base de cada uno de los 6 rectángulos */
-  --rect-1: #b61818; /* Rojo tipo acento del blog */
-  --rect-2: #d97706; /* Ámbar / cálido */
-  --rect-3: #2563eb; /* Azul */
-  --rect-4: #0d9488; /* Verde azulado */
-  --rect-5: #7c3aed; /* Morado */
-  --rect-6: #db2777; /* Rosa / magenta */
-
-  /* Cuánto oscurecer al entrar en modo oscuro (ajusta el % a tu gusto) */
-  --rect-night-darken: 28%;
+  --rect-1: #b61818; 
+  --rect-2: #d97706; 
+  --rect-3: #2563eb; 
+  --rect-4: #0d9488; 
+  --rect-5: #7c3aed;
+  --rect-6: #db2777; 
+    --rect-night-darken: 28%;
 }
 
 body.nightMode,
@@ -393,8 +391,12 @@ html.nightMode-preload .rectItem {
 .cardContent{
     display:none;
 }
+.cardContent p{
+    font-size: clamp(0.995rem, 2vw, 0.94rem);
+    line-height: 1.7; 
+    font-weight: 400;
+}
 .cardName{
-        
         font-size: clamp(0.855rem, 2vw, 1.25rem);
         font-weight: 600;
     }
@@ -402,6 +404,25 @@ html.nightMode-preload .rectItem {
     font-size: clamp(0.995rem, 2vw, 1.25rem);
     font-weight: 600;
 }   
+@media(max-width:330px){
+    .cardName{
+        font-size: 0.76rem;
+        font-weight: 600;
+    }
+    body.lang-es .cardName{
+        font-size: 0.85rem;
+        font-weight: 600;
+    } 
+    .projectName{
+        font-size: 0.95rem;
+        font-weight: 600;
+    }
+    .projectContent{
+        font-size: 0.84rem;
+        font-weight: 400;
+    }
+    
+}
 @media (min-width: 768px) {
     .cardName{
         font-size: 1rem;
@@ -411,10 +432,13 @@ html.nightMode-preload .rectItem {
         font-size: 1rem;
         font-weight: 600;
     } 
-    .cardContent{
-        
+    .cardContent{   
+        font-size: 0.875rem;
         overflow: hidden;
         display:block;
+    }
+    .cardContent p{
+        line-height: 1.5;
     }
 }
 /* State */
@@ -493,12 +517,12 @@ body.nightMode .moreDivider::after {
     padding-top: 0.75rem;
 }
 
-/* Las dos barras laterales igual que en .moreDivider */
+
 .projectLink::before,
 .projectLink::after {
     content: "";
     flex: 1;
-    height: 2px; /* o 3px si quieres el grosor exacto de .moreDivider */
+    height: 2px; 
     background-color: var(--bg-color-dark);
 }
 
@@ -637,3 +661,5 @@ body.nightMode #mainFooter {
     font-size: 0.85rem;
     opacity: 0.85;
 }
+
+
