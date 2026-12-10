@@ -425,7 +425,7 @@ html.nightMode-preload .rectItem {
 }
 @media (min-width: 768px) {
     .cardName{
-        font-size: 1rem;
+        font-size: 0.95rem;
         font-weight: 600;
     }
     body.lang-es .cardName{
