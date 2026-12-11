@@ -429,9 +429,18 @@ html.nightMode-preload .rectItem {
         font-weight: 600;
     }
     body.lang-es .cardName{
-        font-size: 1rem;
+        font-size: 0.9rem;
         font-weight: 600;
     } 
+    body.lang-es .cardContent p{
+        font-size: 0.85rem;
+        line-height: 1.5; 
+        font-weight: 400;
+    }
+    body.lang-es .projectContent{
+        font-size: 0.8rem;
+        font-weight: 400;
+    }
     .cardContent{   
         font-size: 0.875rem;
         overflow: hidden;
